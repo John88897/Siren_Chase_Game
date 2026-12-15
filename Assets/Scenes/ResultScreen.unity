@@ -1759,13 +1759,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
- 
     - target: {fileID: 2512136205550251512, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
       propertyPath: isLastLevel
       value: 1
       objectReference: {fileID: 0}
- 
- 
     - target: {fileID: 2899003684060871641, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1838,7 +1835,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
- 
     - target: {fileID: 4950521273221334740, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
       propertyPath: m_Type
       value: 0
@@ -1859,8 +1855,6 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 1
       objectReference: {fileID: 0}
- 
- 
     - target: {fileID: 5032790630491743928, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
