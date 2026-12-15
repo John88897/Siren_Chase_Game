@@ -47,6 +47,7 @@ public class ResultScreen : MonoBehaviour
 
     [Header("Options")]
     public bool pauseGameOnShow = true;     // freezes the cars behind the screen
+    public float finalResultDelay = 2.5f;   // last level only: seconds to show YOU WIN before the Final Result scene
 
     bool shown;
 
@@ -56,7 +57,11 @@ public class ResultScreen : MonoBehaviour
         HideInstant();
 
         if (mainMenuButton != null) mainMenuButton.onClick.AddListener(GoToMainMenu);
+
+        if (primaryButtonLabel == null && primaryButton != null)
+    primaryButtonLabel = primaryButton.GetComponentInChildren<TMP_Text>(true);
     }
+
 
     // ---------- Called from GameManager ----------
 
@@ -73,10 +78,10 @@ public class ResultScreen : MonoBehaviour
         int secondsLeft = Mathf.CeilToInt(Mathf.Max(0f, timeLeft));
         GameProgress.RecordLevel(levelNumber, levelName, secondsLeft);
 
-        // Last level: skip the overlay and go to 07 Final Result.
+        // Last level: show the win message for a moment, then go to 07 Final Result.
         if (isLastLevel)
         {
-            LoadScene(finalResultScene);
+            StartCoroutine(LoadAfterDelay(finalResultScene, finalResultDelay));
             return;
         }
 
@@ -111,7 +116,8 @@ public class ResultScreen : MonoBehaviour
         SetText(subtitleText, subtitle, loseColour);
         if (statsRow != null) statsRow.SetActive(false);
 
-        SetPrimary("RESTART LEVEL", RestartLevel);
+       SetPrimary("RESTART LEVEL", RestartLevel);
+if (mainMenuButton != null) mainMenuButton.gameObject.SetActive(false);
         Open();
     }
 
@@ -128,9 +134,16 @@ public class ResultScreen : MonoBehaviour
         LoadScene(mainMenuScene);
     }
 
+    IEnumerator LoadAfterDelay(string sceneName, float seconds)
+    {
+        yield return new WaitForSecondsRealtime(seconds);   // works while the game is paused
+        LoadScene(sceneName);
+    }
+
     void LoadScene(string sceneName)
     {
         Time.timeScale = 1f;
+        AudioListener.pause = false;                         // GameManager pauses audio when the round ends
         if (!Application.CanStreamedLevelBeLoaded(sceneName))
         {
             Debug.LogError("Scene '" + sceneName + "' not found. Check the name and add it to File > Build Profiles > Scene List.");

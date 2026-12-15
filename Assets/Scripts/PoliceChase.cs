@@ -60,7 +60,7 @@ public class PoliceChase : MonoBehaviour
         if (c.gameObject.CompareTag("Player"))
         {
             GameManager gm = FindFirstObjectByType<GameManager>();
-            if (gm != null) gm.Lose("BUSTED! The police caught you.");
+            if (gm != null) gm.Busted();
         }
     }
 }

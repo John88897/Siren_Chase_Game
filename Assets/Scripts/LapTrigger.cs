@@ -2,8 +2,10 @@ using UnityEngine;
 
 public class LapTrigger : MonoBehaviour
 {
-    public bool isFinishLine;   // tick on the finish line, leave off on the checkpoint
+    public bool isFinishLine;   // tick on the finish line, leave off on checkpoints
     public AudioClip sound;     // checkpoint sound (the finish sound is played by GameManager)
+
+    bool used;                  // a checkpoint only counts once
 
     void OnTriggerEnter(Collider other)
     {
@@ -24,12 +26,15 @@ public class LapTrigger : MonoBehaviour
         if (isFinishLine)
         {
             gm.ReachFinish();
+            return;
         }
-        else
-        {
-            if (sound != null && Camera.main != null)
-                AudioSource.PlayClipAtPoint(sound, Camera.main.transform.position);
-            gm.ReachCheckpoint();
-        }
+
+        if (used) return;
+        used = true;
+
+        if (sound != null && Camera.main != null)
+            AudioSource.PlayClipAtPoint(sound, Camera.main.transform.position);
+
+        gm.ReachCheckpoint();
     }
 }

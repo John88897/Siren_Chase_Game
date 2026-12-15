@@ -4,13 +4,17 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    [Header("Settings")]
-    public float timeLimit = 90f;
+    [Header("Level Settings")]
+    public float timeLimit = 90f;          // Level 1 = 90, Level 2 = 70
+    public int checkpointsRequired = 1;    // Level 1 = 1, Level 2 = 2
+    public float startDelay = 3f;          // timer waits for the 3-2-1 countdown
 
     [Header("UI (drag from Canvas)")]
     public TextMeshProUGUI timerText;
     public TextMeshProUGUI statusText;
-    public GameObject restartButton;
+    public TextMeshProUGUI checkpointText;   // optional: "CHECKPOINT 0 / 2"
+    public ResultScreen resultScreen;        // the ResultPanel in this scene
+    public GameObject restartButton;         // optional old button (only used if no ResultScreen)
 
     [Header("Status Colors")]
     public Color infoColor       = Color.white;
@@ -24,9 +28,9 @@ public class GameManager : MonoBehaviour
     public AudioClip winClip;
     public AudioClip loseClip;
 
-    [HideInInspector] public bool halfwayPassed;
-
     float timeLeft;
+    float startTimer;
+    int checkpointsPassed;
     bool gameOver;
 
     void Start()
@@ -36,10 +40,17 @@ public class GameManager : MonoBehaviour
         if (sfx != null) sfx.ignoreListenerPause = true;
 
         timeLeft = timeLimit;
+        startTimer = 0f;
+        checkpointsPassed = 0;
         gameOver = false;
-        halfwayPassed = false;
 
-        ShowStatus("Finish one lap in time and avoid the police!", infoColor);
+        if (checkpointsRequired > 1)
+            ShowStatus("Pass all " + checkpointsRequired + " checkpoints, reach the finish line and avoid the police!", infoColor);
+        else
+            ShowStatus("Finish one lap in time and avoid the police!", infoColor);
+
+        UpdateTimerText();
+        UpdateCheckpointText();
         if (restartButton != null) restartButton.SetActive(false);
     }
 
@@ -47,17 +58,20 @@ public class GameManager : MonoBehaviour
     {
         if (gameOver) return;
 
-        timeLeft -= Time.deltaTime;
-
-        if (timerText != null)
+        // wait for the start countdown before the clock begins
+        if (startTimer < startDelay)
         {
-            timerText.text = "Time: " + Mathf.CeilToInt(timeLeft);
-            timerText.color = timeLeft <= 10f ? loseColor : Color.white;
+            startTimer += Time.deltaTime;
+            return;
         }
 
-        if (timeLeft <= 0f)
-            Lose("TIME'S UP! You lose.");
+        timeLeft -= Time.deltaTime;
+        UpdateTimerText();
+
+        if (timeLeft <= 0f) TimeUp();
     }
+
+    // ---------- UI helpers ----------
 
     void ShowStatus(string message, Color color)
     {
@@ -66,49 +80,105 @@ public class GameManager : MonoBehaviour
         statusText.color = color;
     }
 
+    void UpdateTimerText()
+    {
+        if (timerText == null) return;
+        timerText.text = "Time: " + Mathf.CeilToInt(Mathf.Max(0f, timeLeft));
+        timerText.color = timeLeft <= 10f ? loseColor : Color.white;
+    }
+
+    void UpdateCheckpointText()
+    {
+        if (checkpointText != null)
+            checkpointText.text = "CHECKPOINT " + checkpointsPassed + " / " + checkpointsRequired;
+    }
+
+    void Freeze()
+    {
+        Time.timeScale = 0f;
+        AudioListener.pause = true;
+    }
+
+    // ---------- Called by LapTrigger ----------
+
     public void ReachCheckpoint()
     {
-        if (gameOver || halfwayPassed) return;
-        halfwayPassed = true;
-        ShowStatus("Checkpoint reached! Head to the finish line.", checkpointColor);
+        if (gameOver || checkpointsPassed >= checkpointsRequired) return;
+
+        checkpointsPassed++;
+        UpdateCheckpointText();
+
+        if (checkpointsPassed >= checkpointsRequired)
+            ShowStatus("All checkpoints passed! Head to the finish line.", checkpointColor);
+        else
+            ShowStatus("Checkpoint " + checkpointsPassed + " / " + checkpointsRequired + " reached!", checkpointColor);
     }
 
     public void ReachFinish()
     {
         if (gameOver) return;
 
-        if (!halfwayPassed)
+        if (checkpointsPassed < checkpointsRequired)
         {
-            ShowStatus("Pass the halfway checkpoint first!", warningColor);
+            ShowStatus("Pass all checkpoints first! (" + checkpointsPassed + " / " + checkpointsRequired + ")", warningColor);
             return;
         }
 
         Win();
     }
 
+    // ---------- Win / lose ----------
+
     public void Win()
     {
         if (gameOver) return;
+        gameOver = true;
+
         if (sfx != null && winClip != null) sfx.PlayOneShot(winClip);
-        EndGame("CONGRATULATIONS!\nTime left: " + Mathf.CeilToInt(timeLeft), winColor);
+        ShowStatus("CONGRATULATIONS!\nTime left: " + Mathf.CeilToInt(timeLeft), winColor);
+        Freeze();
+
+        if (resultScreen != null)
+            resultScreen.ShowWin(timeLeft, checkpointsPassed, checkpointsRequired);
+        else if (restartButton != null)
+            restartButton.SetActive(true);
     }
 
-    public void Lose(string message = "TIME'S UP! You lose.")
+    // Called by PoliceChase when the police hit the player
+    public void Busted()
     {
         if (gameOver) return;
-        if (sfx != null && loseClip != null) sfx.PlayOneShot(loseClip);
-        EndGame(message, loseColor);
-    }
-
-    void EndGame(string message, Color color)
-    {
         gameOver = true;
-        ShowStatus(message, color);
-        if (restartButton != null) restartButton.SetActive(true);
-        Time.timeScale = 0f;
-        AudioListener.pause = true;
+
+        if (sfx != null && loseClip != null) sfx.PlayOneShot(loseClip);
+        ShowStatus("BUSTED! The police caught you.", loseColor);
+        Freeze();
+
+        if (resultScreen != null) resultScreen.ShowBusted();
+        else if (restartButton != null) restartButton.SetActive(true);
     }
 
+    public void TimeUp()
+    {
+        if (gameOver) return;
+        gameOver = true;
+
+        if (sfx != null && loseClip != null) sfx.PlayOneShot(loseClip);
+        ShowStatus("TIME'S UP! You lose.", loseColor);
+        Freeze();
+
+        if (resultScreen != null) resultScreen.ShowTimeUp();
+        else if (restartButton != null) restartButton.SetActive(true);
+    }
+
+    // Kept so older scripts that call Lose("...") still work
+    public void Lose(string message = "TIME'S UP! You lose.")
+    {
+        if (message != null && message.ToUpper().Contains("BUSTED")) Busted();
+        else TimeUp();
+    }
+
+    // Only used by the old Restart button (when no ResultScreen is assigned)
     public void Restart()
     {
         Time.timeScale = 1f;
