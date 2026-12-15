@@ -48,6 +48,12 @@ public class ResultScreen : MonoBehaviour
     [Header("Options")]
     public bool pauseGameOnShow = true;     // freezes the cars behind the screen
 
+    [Header("Christmas (optional)")]
+    public ChristmasDecor decor;            // the ChristmasDecor on ResultPanel
+
+    [Header("Sound (optional)")]
+    public ResultSound sound;               // the ResultSound on ResultPanel
+
     bool shown;
 
     void Awake()
@@ -90,6 +96,8 @@ public class ResultScreen : MonoBehaviour
 
         SetPrimary("NEXT LEVEL", () => LoadScene(nextLevelScene));
         Open();
+        if (decor != null) decor.Play(true);
+        if (sound != null) sound.PlayWin();
     }
 
     public void ShowBusted()
@@ -113,6 +121,8 @@ public class ResultScreen : MonoBehaviour
 
         SetPrimary("RESTART LEVEL", RestartLevel);
         Open();
+        if (decor != null) decor.Play(false);
+        if (sound != null) sound.PlayLose();
     }
 
     // ---------- Buttons ----------
