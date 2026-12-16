@@ -6213,6 +6213,7 @@ GameObject:
   - component: {fileID: 1206535985}
   - component: {fileID: 1206535984}
   - component: {fileID: 1206535987}
+  - component: {fileID: 1206535988}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -6338,6 +6339,22 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &1206535988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206535983}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a58623daa1a2e4aa063f7c3100a0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelMusic
+  music: {fileID: 8300000, guid: 1e9246ebf353da94bb69f7c130fc60be, type: 3}
+  volume: 0.4
+  fadeInSeconds: 1.5
+  playOnStart: 1
 --- !u!1 &1254262464
 GameObject:
   m_ObjectHideFlags: 0
