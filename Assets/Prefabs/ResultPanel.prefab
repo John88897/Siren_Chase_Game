@@ -2325,7 +2325,7 @@ MonoBehaviour:
   threeStarsAt: 40
   twoStarsAt: 20
   starSize: 64
-  starSound: {fileID: 0}
+  starSound: {fileID: 8300000, guid: b882962155fc929419109105f63bdbf1, type: 3}
   starVolume: 0.8
   mirrorTotalFromSubtitle: 1
   levelCount: 2
