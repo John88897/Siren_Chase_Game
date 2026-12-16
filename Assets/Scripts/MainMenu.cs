@@ -1,42 +1,53 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Put this on an empty object in the Welcome scene (01).
 public class MainMenu : MonoBehaviour
 {
-    [Header("Scene names (must be in Build Profiles > Scene List)")]
-    public string firstLevelScene = "RaceArea01";
+    [Header("Scene names (must match exactly)")]
+    [SerializeField] private string levelOneScene = "LevelOne";
+    [SerializeField] private string levelTwoScene = "LevelTwo";
 
     [Header("UI")]
-    public GameObject howToPanel;   // the How to Play panel (02), hidden at start
+    [SerializeField] private GameObject[] mainButtons;
+    [SerializeField] private GameObject levelSelectPanel;
 
-    void Start()
+    [Header("Sound (optional)")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip clickSound;
+
+    private void Start()
     {
         Time.timeScale = 1f;
-        AudioListener.pause = false;
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        GameProgress.Reset();
-        if (howToPanel != null) howToPanel.SetActive(false);
+        ShowLevelSelect(false);
     }
 
-    // PLAY button
-    public void PlayGame()
-    {
-        GameProgress.Reset();
-        SceneManager.LoadScene(firstLevelScene);
-    }
+    public void OpenLevelSelect()  { Click(); ShowLevelSelect(true); }
+    public void CloseLevelSelect() { Click(); ShowLevelSelect(false); }
+    public void PlayLevelOne()     { Click(); SceneManager.LoadScene(levelOneScene); }
+    public void PlayLevelTwo()     { Click(); SceneManager.LoadScene(levelTwoScene); }
 
-    // HOW TO PLAY button -> true, BACK button -> false
-    public void ShowHowTo(bool show)
-    {
-        if (howToPanel != null) howToPanel.SetActive(show);
-    }
-
-    // QUIT button
     public void QuitGame()
     {
+        Click();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
         Application.Quit();
-        Debug.Log("Quit game (does nothing inside the Editor)");
+#endif
+    }
+
+    private void ShowLevelSelect(bool show)
+    {
+        levelSelectPanel.SetActive(show);
+        foreach (GameObject b in mainButtons)
+            b.SetActive(!show);
+    }
+
+    private void Click()
+    {
+        if (sfxSource != null && clickSound != null)
+            sfxSource.PlayOneShot(clickSound);
     }
 }
