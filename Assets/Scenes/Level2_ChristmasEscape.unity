@@ -1762,7 +1762,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LapTrigger
   isFinishLine: 0
-  sound: {fileID: 8300000, guid: 27154a8b1a0bbc4418b0b595f3e338e4, type: 3}
+  sound: {fileID: 8300000, guid: 025393550aee97c418bc47a9a090427f, type: 3}
 --- !u!82 &246714145
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1774,7 +1774,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 27154a8b1a0bbc4418b0b595f3e338e4, type: 3}
+  m_Resource: {fileID: 8300000, guid: 025393550aee97c418bc47a9a090427f, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -6321,7 +6321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LapTrigger
   isFinishLine: 1
-  sound: {fileID: 8300000, guid: 36af6b6e5c686e3428f2c05a3b811441, type: 3}
+  sound: {fileID: 8300000, guid: e715672dac1338541a27e69f4999e4c3, type: 3}
 --- !u!65 &734159703
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6354,7 +6354,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 36af6b6e5c686e3428f2c05a3b811441, type: 3}
+  m_Resource: {fileID: 8300000, guid: e715672dac1338541a27e69f4999e4c3, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -6628,7 +6628,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d9ab6bd6ce5318a49add0ac2f28ea642, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -14880,6 +14880,8 @@ MonoBehaviour:
   loseColour: {r: 0.8235294, g: 0.15686275, b: 0.15686275, a: 1}
   pauseGameOnShow: 1
   finalResultDelay: 2.5
+  decor: {fileID: 0}
+  sound: {fileID: 0}
 --- !u!1001 &1783747516
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15063,7 +15065,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: d9ab6bd6ce5318a49add0ac2f28ea642, type: 3}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -15857,7 +15859,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 36af6b6e5c686e3428f2c05a3b811441, type: 3}
+  m_Resource: {fileID: 8300000, guid: e715672dac1338541a27e69f4999e4c3, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -15977,7 +15979,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LapTrigger
   isFinishLine: 0
-  sound: {fileID: 8300000, guid: 36af6b6e5c686e3428f2c05a3b811441, type: 3}
+  sound: {fileID: 8300000, guid: e715672dac1338541a27e69f4999e4c3, type: 3}
 --- !u!4 &1885067856
 Transform:
   m_ObjectHideFlags: 0
@@ -16196,8 +16198,8 @@ MonoBehaviour:
   winColor: {r: 0.2, g: 1, b: 0.3, a: 1}
   loseColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   sfx: {fileID: 1924251866}
-  winClip: {fileID: 8300000, guid: 36af6b6e5c686e3428f2c05a3b811441, type: 3}
-  loseClip: {fileID: 8300000, guid: 3760dc2b834dd284da485c1bc52ff257, type: 3}
+  winClip: {fileID: 8300000, guid: e715672dac1338541a27e69f4999e4c3, type: 3}
+  loseClip: {fileID: 8300000, guid: f292dc1ae54fb7849849decc1f20f844, type: 3}
 --- !u!4 &1924251865
 Transform:
   m_ObjectHideFlags: 0
@@ -17397,7 +17399,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: ca9bb92cbb5f705499b316408b1c5987, type: 3}
+  m_Resource: {fileID: 8300000, guid: 1e9246ebf353da94bb69f7c130fc60be, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
