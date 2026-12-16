@@ -6613,10 +6613,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 360a79908e6ae96418283323b145f705, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  levelOneScene: LevelOne
-  levelTwoScene: LevelTwo
+  levelOneScene: RaceArea01
+  levelTwoScene: Level2_ChristmasEscape
   mainButtons: []
-  levelSelectPanel: {fileID: 0}
+  levelSelectPanel: {fileID: 1254262464}
   sfxSource: {fileID: 0}
   clickSound: {fileID: 0}
 --- !u!4 &1515632907
