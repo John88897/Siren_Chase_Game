@@ -5628,6 +5628,10 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 398884950}
   m_CullTransparentMesh: 1
+--- !u!224 &426029550
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
 --- !u!1 &569652143
 GameObject:
   m_ObjectHideFlags: 0
