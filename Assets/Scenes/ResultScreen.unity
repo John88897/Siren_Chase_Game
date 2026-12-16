@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 497278589}
   - component: {fileID: 497278588}
   - component: {fileID: 497278591}
+  - component: {fileID: 497278592}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -375,6 +376,22 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &497278592
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497278587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 92a58623daa1a2e4aa063f7c3100a0e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LevelMusic
+  music: {fileID: 8300000, guid: 3a06d1034cef7b54f8f3899bf0132e0f, type: 3}
+  volume: 0.4
+  fadeInSeconds: 1.5
+  playOnStart: 1
 --- !u!114 &517624075 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8519175748076123795, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
@@ -940,10 +957,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2926879845229724664, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
-      propertyPath: starSound
-      value: 
-      objectReference: {fileID: 8300000, guid: b882962155fc929419109105f63bdbf1, type: 3}
     - target: {fileID: 2989260729266246518, guid: 757ab3beef3c63f49afe42961dc5d2d6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
