@@ -15,13 +15,37 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip clickSound;
 
-    private void Start()
+  private void Start()
+{
+    Time.timeScale = 1f;
+    Cursor.visible = true;
+    Cursor.lockState = CursorLockMode.None;
+
+    if (levelSelectPanel == null)
     {
-        Time.timeScale = 1f;
-        Cursor.visible = true;
-        Cursor.lockState = CursorLockMode.None;
-        ShowLevelSelect(false);
+        Transform found = FindDeep(FindFirstObjectByType<Canvas>().transform, "LevelSelectPanel");
+        if (found != null) levelSelectPanel = found.gameObject;
     }
+
+    if (levelSelectPanel == null)
+    {
+        Debug.LogError("Cannot find LevelSelectPanel. Create it under MainPanel.", this);
+        return;
+    }
+
+    ShowLevelSelect(false);
+}
+
+private Transform FindDeep(Transform parent, string childName)
+{
+    foreach (Transform child in parent)
+    {
+        if (child.name == childName) return child;
+        Transform result = FindDeep(child, childName);
+        if (result != null) return result;
+    }
+    return null;
+}
 
     public void OpenLevelSelect()  { Click(); ShowLevelSelect(true); }
     public void CloseLevelSelect() { Click(); ShowLevelSelect(false); }
