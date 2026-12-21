@@ -7621,7 +7621,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelMusic
   music: {fileID: 8300000, guid: 3a06d1034cef7b54f8f3899bf0132e0f, type: 3}
-  volume: 0.4
+  volume: 0.02
   fadeInSeconds: 1.5
   playOnStart: 1
 --- !u!1 &335077607
@@ -22270,7 +22270,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 198beec9810fad0489ee8e8e5117ddbf, type: 3}
+  m_Resource: {fileID: 8300000, guid: b94eae181d716bc4980860be77051480, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
