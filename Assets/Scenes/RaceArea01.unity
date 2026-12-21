@@ -3850,7 +3850,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 89dd3a0fa90b0c144a6759024309f7a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  timeLimit: 50
+  timeLimit: 90
   checkpointsRequired: 1
   startDelay: 3
   timerText: {fileID: 241786381}
