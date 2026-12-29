@@ -203,9 +203,9 @@ Siren_Chase_Game/
 |---|---|---|
 | Player & police vehicles (`N_Muscle Car_10`, `Police Car N_4`, menu cars) | Awbmecreations | [Low Poly Vehicles-Optimized Package (Free)](https://assetstore.unity.com/packages/3d/vehicles/low-poly-vehicles-optimized-package-322946) |
 | Forest track props & trees | RCC Design | [Cartoon Race Track - Oval](https://assetstore.unity.com/packages/3d/environments/roadways/cartoon-race-track-oval-175061) |
-| Christmas cabin, fences, lampposts, snowman, sled, gifts & trees | Yury Vladyka | Low Poly Christmas Cabin Free Pack (Unity Asset Store) |
+| Christmas cabin, fences, lampposts, snowman, sled, gifts & trees | Yury Vladyka | [Low Poly Christmas Cabin Free Pack (Unity Asset Store)](https://surl.li/eikdsr) |
 | Grass, gravel & ground terrain textures | Objective Environment | [Realistic Terrain Textures FREE](https://assetstore.unity.com/packages/2d/textures-materials/floors/realistic-terrain-textures-free-279940) |
-| Snow & ground textures | Third-party | Handpainted Grass and Ground Textures (Unity Asset Store) |
+| Snow & ground textures | Third-party | [Handpainted Grass and Ground Textures (Unity Asset Store)](https://surl.li/eikdsr) |
 | Car engine sound clips (`Rotary x8 Free`) | Skril Studio | [Rotary x8 - Free Engine Sound Pack](https://assetstore.unity.com/packages/audio/sound-fx/transportation/rotary-x8-free-engine-sound-pack-106119) |
 | Background music & SFX | Pixabay / Freesound / Mixkit | `lnplusmusic`, `gr0za`, `starostin`, `chisper`, `soundreality`, `benkirb`, `u_8g40a9z0la`, `freesound_community`, Mixkit |
 | Fonts | Google Fonts / Red Hat | *Lilita One* & *Liberation Sans* (SIL OFL 1.1) |
