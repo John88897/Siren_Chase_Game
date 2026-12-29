@@ -1,216 +1,216 @@
-
 # 🚨 Siren Chase
 
-**A timed racing game built in Unity.** Drive through a dirt forest track, pass the halfway checkpoint and cross the finish line before the 90-second timer runs out. But the police are on your tail. If they catch you, you are **busted!**
+**A 3D timed racing and police chase game built in Unity 6.** Outrun pursuing police cars across two contrasting tracks—a daytime forest and a snowy Christmas night village—clear all checkpoints, and cross the finish line before time runs out. If the clock hits zero or a police car catches you, you're **BUSTED!**
 
-> Mid-Term Group Project
-
+> Final Group Project · **Fundamental of Game Development** · CADT (Institute of Digital Technology)
 
 | | |
 |---|---|
-| **Engine** | Unity [6000.3.8f1, exact version from Unity Hub] |
+| **Engine** | Unity `6000.3.8f1` |
 | **Language** | C# |
-| **Render pipeline** | Universal Render Pipeline (URP) |
-| **Input** | Unity Input System (keyboard) |
-| **Platform** | Window standalone build |
-| **Team size** | 4 students |
+| **Render Pipeline** | Universal Render Pipeline (URP `17.3.0`) |
+| **Input** | Unity Input System (`1.18.0`, keyboard & mouse) |
+| **Platform** | Windows Standalone Build (`x86_64`) |
+| **Team Size** | 4 students |
 
 ---
 
-##  Quick Links
+## Quick Links
 
 | Deliverable | Link |
 |---|---|
-|  Gameplay video | Here: https://youtu.be/oSlNgdebAno |
-|  Playable build (ZIP) |Here: https://drive.google.com/drive/folders/1kFggliEfVPwXmfdwr_ZWk_31l5Kly5Ty?usp=sharing |
-|Git repository |Here: https://github.com/John88897/Driving-Racing_Game.git|
+| **Latest Gameplay Demo Video** | https://youtu.be/Wykzh-Q1XeI |
+| **Playable Windows Build (ZIP) and project report** |https://drive.google.com/drive/folders/1nJjk2ZHIHlBz-Fy7pWQ4f86yCS1QSdtV?usp=sharing1kFggliEfVPwXmfdwr_ZWk_31l5Kly5Ty?usp=sharing |
+| **GitHub Repository** | https://github.com/John88897/Siren_Chase_Game.git |
+
+> *Previous mid-term video:* https://youtu.be/oSlNgdebAno
 
 ---
 
-## Objective
+## Project Overview
 
-You are a getaway driver racing through a forest dirt track with a police car chasing you. Drive **one complete lap**, passing the **halfway checkpoint** and then crossing the **finish line**, before the **90-second timer** runs out.
+In **Siren Chase**, you play as a getaway driver racing to escape active police pursuit before the timer expires. The game spans **four connected scenes** in Build order:
 
-## Rules
+`Welcome (0)` → `RaceArea01 (1)` → `Level2_ChristmasEscape (2)` → `ResultScreen (3)`
 
-| Outcome | Condition | On-screen message |
+- **Welcome Screen (`Welcome.unity`):** Looping video background with falling snow, animated title, **Play**, **Select** (Level 1 / Level 2), and **Quit**.
+- **Level 1 — Daytime Forest (`RaceArea01.unity`):** Bright daytime terrain track with hills, 1 halfway checkpoint, 1 police car, and a 90-second timer.
+- **Level 2 — Christmas Escape (`Level2_ChristmasEscape.unity`):** Night-time snowy village with fog, falling snow particles, 126 winter fences, 7 lit lampposts, cabins, 2 checkpoints, 2 staggered police cars, and a 70-second timer.
+- **Final Result Screen (`ResultScreen.unity`):** Combines remaining time from both levels using `GameProgress` and displays your overall star rating, with **Play Again** and **Main Menu**.
+
+---
+
+## Gameplay, Rules & Scoring
+
+### Win & Lose Conditions
+
+| Outcome | Condition | On-Screen Feedback |
 |---|---|---|
-| **Win** | Cross the finish line **after** passing the halfway checkpoint, with time left |  **YOU WIN!** (shows time left) |
-| **Lose: time** | The 90-second timer reaches 0 |  **TIME'S UP! You lose.** |
-| **Lose: busted** | The police car hits your car |  **BUSTED! The police caught you.** |
-|  **Restart** | Click the **Restart** button after a win or a loss | The level reloads |
+| **Win Level** | Pass all required checkpoints, then cross the finish line with time left | **LEVEL COMPLETE!** / **YOU WIN!** (green) + 1–3 stars, confetti & time left |
+| **Lose: Time's Up** | Countdown reaches `0` | **TIME'S UP!** (red) + Game Over overlay with flashing red/blue siren lights |
+| **Lose: Busted** | Any police car collides with the player | **BUSTED!** (red) + Game Over overlay with flashing red/blue siren lights |
+| **Early Finish** | Cross finish line before clearing all checkpoints | Orange warning — round continues |
 
-**How a round works**
+### Star Rating System
 
-1. The round starts and the 90-second timer begins counting down.
-2. The player's car is locked for the first **3 seconds** (start countdown).
-3. The police car starts moving after **3 seconds** and chases you.
-4. Drive around the track and pass through the **halfway checkpoint** ("Checkpoint reached!").
-5. Return to the **finish line** to win.
-6. Crossing the finish line **before** the checkpoint does not count. The game tells you to pass the checkpoint first.
+Every second remaining on the clock becomes your score:
+
+| Stars | Single Level | Final Total (Both Levels) |
+|---|---|---|
+| ⭐ | Finish in time (< 20 s left) | Under 40 s total |
+| ⭐⭐ | 20 s or more left | 40 s or more total |
+| ⭐⭐⭐ | 40 s or more left | 80 s or more total |
+
+### Level Comparison
+
+| Feature | Level 1 (`RaceArea01`) | Level 2 (`Level2_ChristmasEscape`) |
+|---|---|---|
+| **Timer** | `90 s` | `70 s` |
+| **Start Countdown** | `3 s` lock | `3 s` lock |
+| **Checkpoints Required** | `1` (`HalfPointTrigger`) | `2` (`HalfPointTrigger`, `nextLine`) |
+| **Police Cars** | `1` (starts at `3 s`) | `2` (start delays: `3 s` and `10 s`) |
+| **Player Speed / Accel / Turn** | `13` / `12` / `60°/s` | `20` / `19` / `75°/s` |
+| **Police Speed / Accel / Turn** | `8` / `10` / `2` (Slerp) | `15` / `16` / `4` & `2` (Slerp) |
+| **Setting & Lighting** | Daytime forest, no fog | Night Christmas village, fog, snow, warm point lights |
+
+---
 
 ## Controls
 
-| Key | Action |
+| Key / Input | Action |
 |---|---|
 | **W** or **↑** | Accelerate |
-| **S** or **↓** | Brake / reverse |
-| **A** or **←** | Steer left |
-| **D** or **→** | Steer right |
-| **R** | Reset the car upright (if flipped or stuck) |
-| **Mouse** | Click the **Restart** button after the game ends |
+| **S** or **↓** | Brake / Reverse (`60%` acceleration) |
+| **A** or **←** | Steer left (inverts when reversing) |
+| **D** or **→** | Steer right (inverts when reversing) |
+| **R** | Manually reset car upright |
+| **Mouse** | Navigate menus, Level Select, and Result overlays |
 
-
+---
 
 ## Player Feedback (UI)
 
-| UI element | Shows |
+| UI Element | Purpose |
 |---|---|
-| **Timer** (top left) | Remaining time. Turns red in the last 10 seconds |
-| **Status text** (top centre) | Instructions, checkpoint progress, win or loss message, **colour-coded** by state |
-| **Controls hint** (bottom) | Quick reminder of the keys |
-| **Restart button** | Appears when the game ends |
+| **Timer** (top left) | Remaining time; switches from white to **red** in the final `10 s` |
+| **Status Text** (top centre) | Colour-coded instructions, checkpoints, warnings, win & lose states |
+| **Countdown UI** | `3 → 2 → 1 → GO!` start sequence synchronized with the `3 s` car lock |
+| **Controls Hint** (bottom left) | Quick reminder (`W/S = drive`, `A/D = steer`, `R = reset car`) |
+| **Result Overlay** | Animated card (`ResultPanel.prefab`) with stars, confetti, garland/siren bulbs, and action buttons |
 
-Status colours: ⚪ instructions · 🟡 checkpoint reached · 🟠 warning · 🟢 win · 🔴 lose.
-
-
-
-## Physics Setup
-
-- **Rigidbody** on both cars with a lowered centre of mass for stability and extra gravity to keep them grounded.
-- **Box Colliders** on the car bodies, with the `CarSlide` Physics Material (low friction).
-- **Trigger colliders** on `HalfPointTrigger` and `FinishLine`, using `OnTriggerEnter`.
-- **Collision event** `OnCollisionEnter` on the police car to detect catching the player.
-- **Terrain Collider** on the track terrain.
+Status colours: ⚪ Instructions · 🟡 Checkpoint reached · 🟠 Early-finish warning · 🟢 Win · 🔴 Lose
 
 ---
 
-##  Setup and Play Instructions
+## Key Technical Features
 
-### Option A: Play the build (easiest)
+- **Force-Based Car Physics (`CarController.cs`):** Custom `Rigidbody` controller (no `WheelCollider`) using flattened forward `AddForce` (`ForceMode.Acceleration`) so hills don't launch the car upward, horizontal-only XZ speed cap, steering gated above `0.5` speed, sideways velocity damping (`× 0.9`), lowered centre of mass (`y = -0.8`), extra gravity (`+8` on top of Unity's `9.81`), `Interpolate`, and `ContinuousDynamic` collision detection.
+- **Car Recovery (`CarRecovery.cs`, `FallRespawn.cs`):** Manual `R`-key reset and automatic flip recovery after `1.5 s` tilted past `50°`; respawns any car that drops below `y = -20`.
+- **Police Pursuit AI (`PoliceChase.cs`):** Waits for `startDelay` (`3 s` / `10 s`), smoothly turns toward the player's horizontal position via `Quaternion.Slerp`, pushes forward up to `speed`, and calls `GameManager.Busted()` on collision with the `Player` tag.
+- **Low-Friction Hull Material (`carSlide.physicMaterial`):** `0.1` friction (`Minimum` combine) and `0` bounciness so cars slide along fences instead of snagging.
+- **Ordered Triggers (`LapTrigger.cs`):** Child-collider-safe `Player` tag check with once-only checkpoint guard supporting variable checkpoint counts per level.
+- **State, Audio & Progression:** `GameManager.cs` freezes time and gameplay audio on round end while keeping result jingles, star chimes, victory music, and button clicks audible (`ignoreListenerPause = true`). `GameProgress.cs` stores per-level time left across scenes for `FinalResultScreen.cs`.
+- **Procedural UI & Effects:** `ChristmasDecor.cs`, `ResultAnimator.cs`, `Chunky Button.cs`, and `Animated Text.cs` generate falling snow, twinkling/siren garland lights, confetti, glossy rounded buttons, and star pop-ins at runtime using unscaled time.
 
-1. Download the ZIP from the **Playable build** link above.
-2. **Extract the whole ZIP** to a folder. Do not run the game from inside the ZIP.
-3. Open the extracted folder and double-click **`.exe` file extension**.
-   - Keep the `_Data` folder and the other files next to the `.exe`.
-4. If Windows shows a "Windows protected your PC" screen, click **More info → Run anyway**.
-5. Play with the keyboard controls above.
+---
 
-> The build runs without the Unity Editor.
+## How to Play
 
-### Option B: Open the project in Unity
+### Option A — Play the Built Game (Easiest)
 
-1. Install **Unity Hub** and the Unity Editor version **[6000.x.xx]** (use exactly this version).
+1. Download the Windows build ZIP from the **Playable Windows Build** link above.
+2. **Extract the entire ZIP** into a folder (do not run it from inside the archive).
+3. Open the extracted folder and run the `.exe` file (keep the `_Data` folder, `UnityPlayer.dll`, and other files next to it).
+4. If Windows SmartScreen appears, click **More info → Run anyway**.
+
+### Option B — Open the Project in Unity
+
+1. Install **Unity Hub** and Unity **`6000.3.8f1`** (exact version).
 2. Clone the repository:
    ```bash
-   git clone https://github.com/John88897/Driving-Racing_Game.git
+   git clone https://github.com/John88897/Siren_Chase_Game.git
    ```
 3. In Unity Hub, click **Add → Add project from disk** and select the cloned folder.
-4. Open the project. The first load can take several minutes while Unity imports assets.
-5. Open the scene: `Assets/Scenes/[RaceArea01].unity`.
-6. Press **Play**.
+4. Open `Assets/Scenes/Welcome.unity` and press **Play**.
 
-### Create a build yourself
+### Building from Unity
 
-1. **File → Build Profiles**.
-2. Select **Windows** (or macOS) and make sure the scene is in the **Scene List**.
-3. Click **Build** and choose an empty folder.
+1. Open **File → Build Profiles** and select **Windows**.
+2. Confirm all 4 scenes are enabled in order (`Welcome`, `RaceArea01`, `Level2_ChristmasEscape`, `ResultScreen`).
+3. Click **Build** and choose an empty output folder.
 
 ---
 
-##  Team Members and Contributions
+## Project Structure
 
-###  Chan Veasna
+```text
+Siren_Chase_Game/
+├─ Assets/
+│  ├─ Audio/                  Music tracks, SFX, and Rotary x8 Free engine pack
+│  ├─ Awbmecreations/         Low-poly player, police, and menu car models
+│  ├─ CartoonTracksPack1/     Forest track props and cartoon trees
+│  ├─ Fonts/                  LilitaOne-Regular font and SDF asset
+│  ├─ Handpainted_Grass_and_Ground_Textures/  Snow and ground textures
+│  ├─ Material/               Custom materials and carSlide.physicMaterial
+│  ├─ Objects/                Christmas village and winter environment prefabs
+│  ├─ Prefabs/                N_Muscle Car_10.prefab, ResultPanel.prefab
+│  ├─ Scenes/                 Welcome, RaceArea01, Level2_ChristmasEscape, ResultScreen
+│  ├─ Scripts/                All 24 custom C# scripts
+│  ├─ Settings/               URP pipeline assets and volume profiles
+│  ├─ TextMesh Pro/           TextMeshPro resources and LiberationSans font
+│  ├─ Texture/                Terrain layers and grass/gravel/ground maps
+│  ├─ UI/                     Welcome background video and fallback screenshot
+│  ├─ Yury_Vladyka/           Low Poly Christmas Cabin Free Pack
+│  ├─ InputSystem_Actions.inputactions
+│  └─ New Terrain.asset       Shared terrain asset (+ brushes/layers)
+├─ Packages/
+├─ ProjectSettings/
+├─ .gitignore
+└─ README.md
+```
 
-- Set up the player car (`N_Muscle Car_10`) with Rigidbody, Box Collider and the `CarSlide` physics material
-- Wrote and tuned `CarController.cs` (acceleration, speed limit, steering, extra gravity, sideways grip, 3-second start countdown)
-- Wrote `FollowCamera.cs` so the camera follows the player car
-- Wrote `CarRecovery.cs` (reset the car upright with the **R** key) and `FallRespawn.cs` (respawn when falling off the world)
-- Tested and adjusted the car physics so the car stays on the ground
-
-###  Roth Sorayuth
-
-- Set up the police car (`Police Car N_4`) with Rigidbody and collider
-- Wrote and tuned `PoliceChase.cs` (chase behaviour, speed, start delay, unstick logic)
-- Implemented the "busted" lose condition when the police hit the player
-- Balanced the police speed against the player's speed so the game is challenging but winnable
-- Tested the chase on different parts of the track
-
-###  Sarong Kimsorng
-
-- Designed the dirt forest track, terrain, hills, trees and obstacles
-- Placed boundaries so cars cannot leave the track
-- Created the start line, the halfway checkpoint (`HalfPointTrigger`) and the finish line (`FinishLine`) with trigger colliders
-- Wrote `LapTrigger.cs` for checkpoint and finish detection
-- Tuned the layout so one lap fits within the 90-second time limit
-
-### Heng Sreyka
-
-- Wrote `GameManager.cs` (90-second timer, win and lose states, colour-coded status messages, restart)
-- Built the UI in the Canvas (timer, status text, controls hint, Restart button)
-- Created the Windows build, tested it outside the Unity Editor and uploaded the ZIP
-- Recorded and uploaded the gameplay video
-- Set up the GitHub repository and `.gitignore`, and wrote this README
-
-### Shared by all members
-
-- Playtested the game and reported bugs
-- Reviewed each other's work in the repository
-- Each member can explain their own scripts and the overall game
-
-> See the Git commit history for the detailed record of each member's work.
 ---
 
-##  Credits and References
+## Team Members & Contributions
 
-### Tutorials followed
-- How To Make A Driving & Racing Game In Unity - Tutorial 01 - Beginner Basics - Best Guide, 
-Jimmy Vegas,
- Link: https://youtu.be/MQ5GJPlAGS4?si=eP2PhBgGOCzVfSzk: used for basic car components and movement guide
+| Member | Key Contributions |
+|---|---|
+| **Chan Veasna** | Player car setup (`N_Muscle Car_10`), `CarController.cs`, `FollowCamera.cs`, `CarRecovery.cs`, `FallRespawn.cs`, initial terrain/layers/fences, Level 2 fog & snow particles |
+| **Roth Sorayuth** | Police car setup (`Police Car N_4`), `PoliceChase.cs`, `LapTrigger.cs`, `FinalResultScreen.cs`, scene-to-scene game flow integration, Level 2 police cars & speed balancing |
+| **Sarong Kimsorng** | `Welcome.unity` menu design, Level Select panel, track/environment layout, checkpoints & finish-line placement, video/snow welcome polish |
+| **Heng Sreyka** | `GameManager.cs`, HUD UI, `ResultScreen.unity` & Christmas result overlay (`ResultPanel.prefab`), audio mixing/SFX, timer tuning, GitHub setup, Windows build & demo video |
 
+*All members participated in playtesting, pull request reviews, and debugging across 24 merged PRs.*
 
-### Assets
+---
+
+## Known Limitations
+
+- Police uses straight-line steering without NavMesh pathfinding, so cruisers can snag on trees or fences (no automatic unstick routine is active in the current build).
+- Keyboard and mouse controls only (no gamepad/touch input, pause menu, or volume sliders).
+- `CarEngineSound.cs` (dynamic pitch/volume scaling) is included in `Assets/Scripts/` but not yet attached to the player car in the level scenes.
+- Minor Inspector polish items remain on Level 2's `ResultScreen` override (`decor`/`sound` links), `FinishLine` collider thickness (`size.x = 0`), and `ResultScreen.unity` Canvas Scaler mode (`Constant Pixel Size`).
+
+---
+
+## Credits & References
+
+### Tutorial
+- Jimmy Vegas — *How To Make A Driving & Racing Game In Unity (Tutorial 01)*: https://youtu.be/MQ5GJPlAGS4?si=eP2PhBgGOCzVfSzk
+
+### Assets, Audio & Fonts
 | Asset | Creator | Source |
 |---|---|---|
-| Player car `N_Muscle Car_10` and police car `Police Car N_4` | RCC Design | [Cartoon Race Track - Oval](https://assetstore.unity.com/packages/3d/environments/roadways/cartoon-race-track-oval-175061) |
-| Terrain textures: *Realistic Terrain Textures* | Objective Environment | [Realistic Terrain Textures FREE](https://assetstore.unity.com/packages/2d/textures-materials/floors/realistic-terrain-textures-free-279940) |
-| Environment / tree | RCC design |  [Cartoon Race Track - Oval](https://assetstore.unity.com/packages/3d/environments/roadways/cartoon-race-track-oval-175061) |
-| Realistic Car sound|Skril Studio|[Rotary x8 - Free Engine Sound Pack](https://assetstore.unity.com/packages/audio/sound-fx/transportation/rotary-x8-free-engine-sound-pack-106119) |
+| Player & police vehicles (`N_Muscle Car_10`, `Police Car N_4`, menu cars) | Awbmecreations | [Low Poly Vehicles-Optimized Package (Free)](https://assetstore.unity.com/packages/3d/vehicles/low-poly-vehicles-optimized-package-322946) |
+| Forest track props & trees | RCC Design | [Cartoon Race Track - Oval](https://assetstore.unity.com/packages/3d/environments/roadways/cartoon-race-track-oval-175061) |
+| Christmas cabin, fences, lampposts, snowman, sled, gifts & trees | Yury Vladyka | Low Poly Christmas Cabin Free Pack (Unity Asset Store) |
+| Grass, gravel & ground terrain textures | Objective Environment | [Realistic Terrain Textures FREE](https://assetstore.unity.com/packages/2d/textures-materials/floors/realistic-terrain-textures-free-279940) |
+| Snow & ground textures | Third-party | Handpainted Grass and Ground Textures (Unity Asset Store) |
+| Car engine sound clips (`Rotary x8 Free`) | Skril Studio | [Rotary x8 - Free Engine Sound Pack](https://assetstore.unity.com/packages/audio/sound-fx/transportation/rotary-x8-free-engine-sound-pack-106119) |
+| Background music & SFX | Pixabay / Freesound / Mixkit | `lnplusmusic`, `gr0za`, `starostin`, `chisper`, `soundreality`, `benkirb`, `u_8g40a9z0la`, `freesound_community`, Mixkit |
+| Fonts | Google Fonts / Red Hat | *Lilita One* & *Liberation Sans* (SIL OFL 1.1) |
 
-> Open each pack's folder in the Unity Project window and check its readme or Asset Store page to get the exact name, creator and link.
+### AI Assistance Declaration
+- **Claude (Anthropic):** Assisted with C# scripting explanations, and debugging
 
-### Unity packages
-- Universal Render Pipeline (URP)
-- Input System
-- TextMeshPro
-
-### AI assistance
-In line with the course's academic integrity rules, we declare the following use of AI tools:
-
-
-- **Claude (Anthropic)**: used for explanations and help  and debugging C# scripts (car controller, police chase, game manager, checkpoint triggers, camera)
-
-
----
-
-##  Known Limitations
-
-- The police car chases in a straight line toward the player and has no pathfinding, so it can get stuck on trees or steep slopes. It frees itself after a short time.
-- Only one level and one scene (as allowed by the brief).
-- Keyboard controls only.
-
-##  Project Structure
-
-```
-Assets/
- ├─ Scenes/        Main scene
- ├─ Scripts/       All C# scripts
- ├─ Prefabs/       Reusable game objects
- ├─ Material/      Materials and the CarSlide physics material
- └─ ...            Third-party asset packs
-Packages/
-ProjectSettings/
-README.md
-```
-
-
+All code, scenes, tuning values, and builds were reviewed, integrated, and tested by the team.
